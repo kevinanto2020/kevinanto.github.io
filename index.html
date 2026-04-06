@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kevin Anto | Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;
+  --accent:#7f77dd;--accent2:#1d9e75;--accent3:#d85a30;
+  --text:#f0f0f5;--text2:#a0a0b0;--text3:#606075;
+  --border:#2a2a38;
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px}
+.logo{font-weight:700;font-size:1.1rem;color:var(--text);letter-spacing:.05em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:.85rem;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:600;transition:opacity .2s}
+.nav-cta:hover{opacity:.85;color:#fff}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 2rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(127,119,221,.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{max-width:800px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(127,119,221,.15);border:1px solid rgba(127,119,221,.3);border-radius:20px;padding:5px 14px;font-size:.78rem;color:var(--accent);margin-bottom:1.5rem;letter-spacing:.04em}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1.hero-name{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.1;margin-bottom:.5rem;letter-spacing:-.02em}
+h1.hero-name span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:clamp(.95rem,2vw,1.15rem);color:var(--text2);margin-bottom:1.5rem;line-height:1.6}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2rem}
+.tag{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.78rem;color:var(--text2)}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:10px 24px;border-radius:24px;font-weight:600;font-size:.9rem;transition:opacity .2s;cursor:pointer;border:none}
+.btn-primary:hover{opacity:.85}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);padding:10px 24px;border-radius:24px;font-size:.9rem;cursor:pointer;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.stat-row{display:flex;justify-content:center;gap:2rem;margin-top:3rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:1.8rem;font-weight:800;color:var(--accent)}
+.stat .lbl{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+
+/* SECTION COMMON */
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:.5rem}
+.section-sub{color:var(--text2);font-size:.95rem;margin-bottom:2.5rem;line-height:1.6}
+.divider{height:1px;background:var(--border);margin:0 2rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color .2s}
+.skill-card:hover{border-color:var(--accent)}
+.skill-card h4{font-size:.95rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.skill-card h4 .ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:.75rem;color:var(--text2)}
+
+/* EXPERIENCE TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent)}
+.t-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+.t-item::before{content:'';position:absolute;left:-2rem;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(127,119,221,.2)}
+.t-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem}
+.t-role{font-size:1.05rem;font-weight:700}
+.t-company{color:var(--accent);font-size:.9rem;font-weight:600}
+.t-date{font-size:.78rem;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.t-loc{font-size:.82rem;color:var(--text3);margin-bottom:.75rem}
+.t-desc{font-size:.88rem;color:var(--text2);line-height:1.65}
+.t-achievements{list-style:none;margin-top:.75rem;display:flex;flex-direction:column;gap:4px}
+.t-achievements li{font-size:.85rem;color:var(--text2);padding-left:14px;position:relative}
+.t-achievements li::before{content:'›';position:absolute;left:0;color:var(--accent2)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;cursor:pointer}
+.proj-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj-top{padding:1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.proj-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.proj-name{font-size:1rem;font-weight:700}
+.proj-client{font-size:.78rem;color:var(--text3)}
+.proj-body{padding:1.25rem}
+.proj-desc{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.proj-metrics{display:flex;gap:8px;flex-wrap:wrap}
+.metric-badge{background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:6px;padding:3px 10px;font-size:.75rem;color:#5dcaa5}
+.proj-tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.tool-chip{background:var(--bg3);border-radius:4px;padding:2px 8px;font-size:.72rem;color:var(--text3);font-family:monospace}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.edu-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;position:relative;overflow:hidden}
+.edu-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-line,var(--accent))}
+.edu-degree{font-size:.9rem;font-weight:700;margin-bottom:4px}
+.edu-school{font-size:.85rem;color:var(--accent);margin-bottom:4px}
+.edu-year{font-size:.78rem;color:var(--text3)}
+.edu-gpa{margin-top:.75rem;display:inline-block;background:rgba(127,119,221,.12);border:1px solid rgba(127,119,221,.25);border-radius:6px;padding:3px 10px;font-size:.78rem;color:var(--accent)}
+
+/* CONTACT */
+#contact-section{background:var(--bg2);border-radius:20px;border:1px solid var(--border);padding:3rem 2rem;text-align:center;max-width:700px;margin:0 auto 5rem}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.contact-btn{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.88rem;color:var(--text);transition:border-color .2s,color .2s;cursor:pointer}
+.contact-btn:hover{border-color:var(--accent);color:var(--accent)}
+.contact-btn svg{width:16px;height:16px;flex-shrink:0}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ACTIVE NAV */
+nav a.active{color:var(--text)}
+
+footer{text-align:center;padding:2rem;color:var(--text3);font-size:.8rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Kevin<span>.</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:kevinanto2020@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<div id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Open to SaaS Sales · Data Analytics · Legal Tech</div>
+    <h1 class="hero-name">Kevin <span>Anto</span></h1>
+    <p class="hero-title">SaaS Sales Leader · Data & Marketing Analyst · AI-Driven Automation Expert<br>Bengaluru, India</p>
+    <div class="hero-tags">
+      <span class="tag">Cloud Migration</span>
+      <span class="tag">CRM Optimization</span>
+      <span class="tag">Predictive Analytics</span>
+      <span class="tag">Business Intelligence</span>
+      <span class="tag">TensorFlow / Scikit-learn</span>
+      <span class="tag">SQL · Tableau · Power BI</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">20%</div><div class="lbl">Conversion Uplift</div></div>
+      <div class="stat"><div class="num">30%</div><div class="lbl">Productivity Surge</div></div>
+      <div class="stat"><div class="num">40%</div><div class="lbl">Automation Wins</div></div>
+      <div class="stat"><div class="num">500+</div><div class="lbl">Accounts Managed</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <p class="section-sub">A full-stack toolkit spanning enterprise sales, data engineering, AI/ML, and digital marketing.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(127,119,221,.15);color:var(--accent)">📊</span> Data & BI</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span><span class="skill-tag">Tableau</span><span class="skill-tag">Power BI</span><span class="skill-tag">Google Analytics</span><span class="skill-tag">BigQuery</span><span class="skill-tag">Excel Advanced</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(29,158,117,.15);color:var(--accent2)">🤖</span> AI / ML</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">TensorFlow</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">Python</span><span class="skill-tag">R</span><span class="skill-tag">Predictive Modeling</span><span class="skill-tag">ML Risk Assessment</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(216,90,48,.15);color:var(--accent3)">☁️</span> Cloud & SaaS</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS</span><span class="skill-tag">OneDrive</span><span class="skill-tag">SharePoint</span><span class="skill-tag">Box</span><span class="skill-tag">Egnyte</span><span class="skill-tag">CloudFuze</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(127,119,221,.15);color:var(--accent)">💼</span> Sales & CRM</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Zoho CRM</span><span class="skill-tag">Full-Cycle Sales</span><span class="skill-tag">POC Delivery</span><span class="skill-tag">Enterprise Prospecting</span><span class="skill-tag">Pipeline Forecasting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(29,158,117,.15);color:var(--accent2)">📈</span> Marketing Analytics</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Technical SEO</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">CAC / LTV</span><span class="skill-tag">Email Automation</span><span class="skill-tag">ROMI</span><span class="skill-tag">Campaign Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4><span class="ic" style="background:rgba(216,90,48,.15);color:var(--accent3)">🔧</span> Project Tools</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Procore</span><span class="skill-tag">Bluebeam</span><span class="skill-tag">MS Project</span><span class="skill-tag">PCI DSS Compliance</span><span class="skill-tag">Risk Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-sub">From enterprise SaaS sales to data analytics internships — building impact across industries.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="t-item">
+      <div class="t-header">
+        <div>
+          <div class="t-role">Freelance Data, Marketing & Revenue Growth Analyst</div>
+          <div class="t-company">Self-Employed / Independent Consultant</div>
+        </div>
+        <span class="t-date">Aug 2024 – Present</span>
+      </div>
+      <div class="t-loc">📍 India</div>
+      <div class="t-desc">Partner with small and mid-market businesses across e-commerce, SaaS, legal services, and B2B logistics to design data-driven growth strategies.</div>
+      <ul class="t-achievements">
+        <li>Built end-to-end BI supply chain solution consolidating CRM/ERP/warehouse data into BigQuery</li>
+        <li>Created "Supply Chain Command Center" dashboard replacing monthly spreadsheets with real-time visibility</li>
+        <li>Audited post-migration SaaS website, surfacing Core Web Vitals failures and canonical errors</li>
+        <li>Unified marketing dashboard (SEO/Ads/CRM) to guide budget reallocation toward high-intent channels</li>
+        <li>Built CFO-ready dashboards tracking EBITDA, Cash Conversion Cycle, CAC, and cohort profitability</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="t-header">
+        <div>
+          <div class="t-role">Account Manager</div>
+          <div class="t-company">CloudFuze</div>
+        </div>
+        <span class="t-date">Nov 2025 – Feb 2026</span>
+      </div>
+      <div class="t-loc">📍 Bengaluru, Karnataka, India</div>
+      <div class="t-desc">Drove enterprise revenue growth through full-cycle SaaS sales for cloud migration and SaaS management platform, targeting Fortune 500 clients.</div>
+      <ul class="t-achievements">
+        <li>Managed complete sales lifecycle — prospecting CIOs, discovery sessions, and complex data infrastructure analysis</li>
+        <li>Delivered customized POCs addressing enterprise security, scalability, and zero-downtime migration</li>
+        <li>Specialized in Box→OneDrive and Egnyte→SharePoint migrations for high-volume clients</li>
+        <li>Built high-value sales pipelines with CRM tools ensuring accurate forecasting and accelerated deal velocity</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="t-header">
+        <div>
+          <div class="t-role">Data Analyst Intern</div>
+          <div class="t-company">Rogers Communications</div>
+        </div>
+        <span class="t-date">Jun – Dec 2023</span>
+      </div>
+      <div class="t-loc">📍 Toronto, Ontario, Canada</div>
+      <ul class="t-achievements">
+        <li>Analyzed campaign data using SQL and created performance reports with Tableau</li>
+        <li>Conducted A/B testing to optimize marketing strategies and improve conversion rates</li>
+        <li>Managed cross-functional projects to align on campaign goals and strategies</li>
+        <li>Provided project tracking updates and recommendations to leadership for timely execution</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="t-header">
+        <div>
+          <div class="t-role">Credit Risk Specialist</div>
+          <div class="t-company">Bill Gosling Outsourcing</div>
+        </div>
+        <span class="t-date">Jun – Oct 2023</span>
+      </div>
+      <div class="t-loc">📍 Barrie, Ontario, Canada</div>
+      <div class="t-desc">Behavioral pattern analysis for fraud and PCI DSS compliance — building risk assessment expertise applicable to legal and fintech domains.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-header">
+        <div>
+          <div class="t-role">Automation Engineer Intern</div>
+          <div class="t-company">Honda of Canada Mfg.</div>
+        </div>
+        <span class="t-date">Jan – May 2023</span>
+      </div>
+      <div class="t-loc">📍 Alliston, Ontario, Canada</div>
+      <ul class="t-achievements">
+        <li>Managed system and robotics operations in machine and nanobot operations</li>
+        <li>Utilized automation technologies to optimize CRV assembly processes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">Data engineering, business intelligence, and revenue growth work across multiple verticals.</p>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(29,158,117,.15);font-size:20px">🚚</div>
+        <div>
+          <div class="proj-name">Supply Chain Command Center</div>
+          <div class="proj-client">B2B Logistics Firm</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">End-to-end BI solution consolidating CRM, ERP, and warehouse data. Executive dashboard tracking inventory value, stockout risk, demand fulfillment, and turnover — replacing monthly spreadsheets with real-time visibility.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">Real-time visibility</span>
+          <span class="metric-badge">Proactive replenishment</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">BigQuery</span><span class="tool-chip">SQL</span><span class="tool-chip">Power BI</span><span class="tool-chip">CRM/ERP Integration</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(127,119,221,.15);font-size:20px">🔍</div>
+        <div>
+          <div class="proj-name">SEO Audit Matrix & Marketing Dashboard</div>
+          <div class="proj-client">B2B SaaS Company</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Deep technical SEO crawl surfacing crawlability issues, orphaned pages, Core Web Vitals failures, and canonical errors. Unified marketing dashboard connecting SEO/ads/CRM to track ROMI, CAC, CTR, and LTV by channel.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">Budget reallocation guided</span>
+          <span class="metric-badge">Acquisition efficiency up</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">Technical SEO</span><span class="tool-chip">Google Analytics</span><span class="tool-chip">Tableau</span><span class="tool-chip">CRM Data</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(216,90,48,.15);font-size:20px">📊</div>
+        <div>
+          <div class="proj-name">Profitability Intelligence Dashboard</div>
+          <div class="proj-client">E-Commerce / Retail Client</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Diagnosed why rapid revenue growth wasn't improving margins. CFO-ready dashboards combining pipeline, product, regional, and cohort data tracking gross/net margin, EBITDA trends, Cash Conversion Cycle, and cohort profitability.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">Profit leakage identified</span>
+          <span class="metric-badge">Pricing decisions guided</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">SQL</span><span class="tool-chip">Power BI</span><span class="tool-chip">Cohort Analysis</span><span class="tool-chip">Python</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(127,119,221,.15);font-size:20px">🤖</div>
+        <div>
+          <div class="proj-name">AI-Powered Lead Scoring Engine</div>
+          <div class="proj-client">CloudFuze / Zoho CRM</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Engineered predictive lead scoring models via Zoho CRM integration. Automated follow-up workflows reduced manual tasks and enabled teams to focus on high-velocity deal closure.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">+20% conversion uplift</span>
+          <span class="metric-badge">-15% sales cycle</span>
+          <span class="metric-badge">-30% manual tasks</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">Zoho CRM</span><span class="tool-chip">ML Models</span><span class="tool-chip">Python</span><span class="tool-chip">Automation</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(29,158,117,.15);font-size:20px">📣</div>
+        <div>
+          <div class="proj-name">Campaign Analytics & KPI Tracker</div>
+          <div class="proj-client">Rogers Communications</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Dissected campaign metrics using SQL and dynamic Tableau dashboards. Real-time KPI trackers for cross-functional alignment predicting project timelines and delivering C-suite-ready reports.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">+12% engagement</span>
+          <span class="metric-badge">-40% email effort</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">SQL</span><span class="tool-chip">Tableau</span><span class="tool-chip">A/B Testing</span><span class="tool-chip">Email Automation</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(216,90,48,.15);font-size:20px">⚙️</div>
+        <div>
+          <div class="proj-name">Robotics Process Automation</div>
+          <div class="proj-client">Honda of Canada Mfg.</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Managed system and robotics operations in machine and nanobot operations. Utilized next-generation automation technologies to optimize CRV assembly line processes.</p>
+        <div class="proj-metrics">
+          <span class="metric-badge">Assembly optimized</span>
+          <span class="metric-badge">Process automation</span>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">Robotics</span><span class="tool-chip">Automation Engineering</span><span class="tool-chip">Systems Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Qualifications</p>
+    <h2 class="section-title">Education & Certifications</h2>
+    <p class="section-sub">Dual post-graduate diplomas in AI and Project Management, grounded in a Computer Science degree.</p>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card" style="--accent-line:var(--accent)">
+      <div class="edu-degree">Postgraduate Diploma — Artificial Intelligence</div>
+      <div class="edu-school">Georgian College, Canada</div>
+      <div class="edu-year">Jan 2023 – Aug 2023</div>
+      <span class="edu-gpa">GPA 8.2 / 10</span>
+    </div>
+    <div class="edu-card" style="--accent-line:var(--accent2)">
+      <div class="edu-degree">Postgraduate Diploma — Project Management</div>
+      <div class="edu-school">Durham College, Canada</div>
+      <div class="edu-year">Jan 2024 – Aug 2024</div>
+      <span class="edu-gpa">GPA 7.8 / 10</span>
+    </div>
+    <div class="edu-card" style="--accent-line:var(--accent3)">
+      <div class="edu-degree">B.Tech — Computer Science</div>
+      <div class="edu-school">SRM University, India</div>
+      <div class="edu-year">2018 – 2022</div>
+      <span class="edu-gpa">GPA 8.2 / 10</span>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem" class="reveal">
+    <p style="font-size:.85rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Certifications</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="tag">Programming for Everybody — Python (Coursera)</span>
+      <span class="tag">AI For Everyone (Coursera)</span>
+      <span class="tag">AWS Fundamentals: Going Cloud-Native</span>
+      <span class="tag">Visio 2021 Essential Training</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:4rem 2rem">
+  <div id="contact-section" class="reveal">
+    <p class="section-label" style="justify-content:center;display:flex">Let's Connect</p>
+    <h2 class="section-title">Open to Opportunities</h2>
+    <p style="color:var(--text2);font-size:.95rem;margin-top:.5rem;line-height:1.7">Targeting elite roles in SaaS sales leadership, cloud migration consulting, or data/marketing analysis in legal tech. Pitch your challenge — I'll blueprint the win.</p>
+    <div class="contact-links">
+      <a class="contact-btn" href="mailto:kevinanto2020@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        kevinanto2020@gmail.com
+      </a>
+      <a class="contact-btn" href="https://www.linkedin.com/in/kevinanto" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a class="contact-btn" href="mailto:kevinanto2020@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Discuss a Project
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with passion · Kevin Anto © 2026 · Bengaluru, India
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
